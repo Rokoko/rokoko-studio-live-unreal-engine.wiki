@@ -82,9 +82,9 @@ Now click on the **plus** next to variables and change the variable type to **Na
 
 ![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/raw/rasmusRokoko-patch-1/Images/ActorNameStudio.PNG) ![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/raw/rasmusRokoko-patch-1/Images/ActorName.PNG)
 
-Right-click on the content browser and navigate to miscellaneous and create a **Data Asse**. Name it something like **character_BoneMap.** Now open it and write the names of the corresponding joints in the hierarchy. (If you use the same joint naming on more characters you can reuse this data asset)
+Right-click on the content browser and navigate to miscellaneous and create a **Data Asse**. Choose the SmartsuitBodyMapData preset. Name it something like **character_BoneMap.** Now open it and write the names of the corresponding joints in the hierarchy. (If you use the same joint naming on more characters you can reuse this data asset)
 
-![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/raw/rasmusRokoko-patch-1/Images/dataAsset.png)
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/raw/rasmusRokoko-patch-1/Images/dataAsset02.png)
 
 When the BoneMap is done open the AnimBP again and click on Rokoko Body Pose. Then you can click on the **Bone** **Map Overwrite** and chose your Data Asset.
 
