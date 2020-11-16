@@ -108,7 +108,7 @@ Now change the port to **14045** and change the Data format to **JSON v3**. Then
 **Show the Rokoko Studio UI inside Unreal Engine**
 In the content browser, click on **View Options** and enable **Show Plugins Content.** Then in the content view find **Widgets** under **Smartsuit Content**, and drag it into the scene. This will enable the UI when streaming from Rokoko Studio.
 
-![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/raw/rasmusRokoko-patch-1/Images/recordingWidget.PNG)
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/rasmusRokoko-patch-1/Images/recordingWidget.png?raw=true)
 
 Inside Unreal Engine click **Play** and the suit and gloves should be setup with Studio Live, from Rokoko Studio.
 
