@@ -4,6 +4,8 @@
 
 This plugin let's you stream animation data from Rokoko Studio into Unreal Engine to preview and work with all your motion capture data easily and intuitively.
 
+Plugin version 
+
 ---
 
 ## Requirements
@@ -19,7 +21,9 @@ This plugin let's you stream animation data from Rokoko Studio into Unreal Engin
  
 Unreal Engine Demo project including a character already set up for live streaming from Rokoko Studio:
 https://github.com/Rokoko/Unreal-Demo-Project
- 
+
+Plugin version: 1.8
+
 ---
 
 ## Getting Started for Streaming
