@@ -84,6 +84,8 @@ Now click on the **plus** next to variables and change the variable type to **Na
 
 Right-click on the content browser and navigate to miscellaneous and create a **Data Asset**. Choose the SmartsuitBodyMapData preset. Name it something like **character_BoneMap.** Now open it and write the names of the corresponding joints in the hierarchy. (If you use the same joint naming on more characters you can reuse this data asset)
 
+_Note: Leaving fields in the data asset blank or with the wrong naming will result in that bone not streaming. An error will occur in the animation blueprint, but you can still stream from Studio with the bones correctly inserted._ 
+
 ![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/raw/rasmusRokoko-patch-1/Images/dataAsset02.png)
 
 When the BoneMap is done open the AnimBP again and click on Rokoko Body Pose. Then you can click on the **Bone** **Map Overwrite** and chose your Data Asset.
