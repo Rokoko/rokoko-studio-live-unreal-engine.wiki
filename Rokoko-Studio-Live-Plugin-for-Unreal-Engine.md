@@ -9,8 +9,13 @@ Plugin version
 ---
 
 ## Requirements
-- Unreal Engine 4.25.4
+- Unreal Engine 4.23-5.0EA (please see notes below)
 - Rokoko Studio 1.18.0b
+
+## Note about plugin versions
+- 4.23-4.25 are Windows-tested only. (4.23 and 4.24 won't be supported after 1.11.1)
+- 4.26-4.27 are both Windows and Mac-tested.
+- 5.0EA is also only Windows-tested.
 
 ## Features
 - Live stream data:
