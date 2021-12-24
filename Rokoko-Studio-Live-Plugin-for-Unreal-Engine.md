@@ -32,7 +32,7 @@ https://github.com/Rokoko/Unreal-Demo-Project
 
 ## Getting Started for Streaming
 
-To learn more about how to use Virtual Production in Rokoko Studio, read our guide [here](https://help.rokoko.com/support/solutions/47000518297)
+To learn more about how to use Virtual Production in Rokoko Studio, read our guide [here](https://support.rokoko.com/hc/en-us/sections/4410471709201-Unreal-Plugin). Or contact our Support!
 
 
 ### Setting up Studio Live for Unreal Engine streaming
@@ -43,15 +43,19 @@ Before importing your model into Unreal Engine. Make sure that the character's h
 
 Studio Live supports up to a 4 finger joint setup: Metacarpal, Proximal, Medial and Distal finger joint.
 
+** Before you install the plugin **
+
+Uninstall ANY previous Rokoko plugin that you may have installed manually. (It should be in C:\Program Files\Epic Games\UE_4.27\Engine\Plugins as “Smartsuit” folder, delete the file)
+
 **Getting the plugin to work manualy**
 
 _Note: You can skip this step by getting the plugin from the Unreal Engine marketplace:_
 
 https://unrealengine.com/marketplace/en-US/product/smartsuit-plugin
 
-For the plugin to work at its current state you need this development buid of Rokoko Studio: [https://developer.cloud.unity3d.com/share/share.html?shareId=-koPxa5S4I](https://developer.cloud.unity3d.com/share/share.html?shareId=-koPxa5S4I)
+For the plugin to work at its current state you need this development build of Rokoko Studio: [https://developer.cloud.unity3d.com/share/share.html?shareId=-koPxa5S4I](https://developer.cloud.unity3d.com/share/share.html?shareId=-koPxa5S4I)
 
-Then you need to download the Studio Live plugin and install it manualy by moving it into your Unreal project's **plugins folder:** [https://github.com/Rokoko/rokoko-studio-live-unreal-engine/tree/4.25_jsonv3/Plugins](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/tree/4.25_jsonv3/Plugins)
+Then you need to download the Studio Live plugin and install it manually by moving it into your Unreal project's **plugins folder:** [https://github.com/Rokoko/rokoko-studio-live-unreal-engine/tree/4.25_jsonv3/Plugins](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/tree/4.25_jsonv3/Plugins)
 
 _Note: If your unreal project doesn't have a plugins folder, then create a folder called "Plugins"._
 
@@ -59,34 +63,41 @@ Now when you open your project a pop-up error will appear. Click yes to it and w
 
 Open up Visual Studio Installer and click on Individual Components. Then search for Unreal Engine Installer and install that. Now open the Demo project again and say yes to the pop-up and it should built.
 
-If it still doesn't work install theise optional packages under **desktop development with C++.**
+If it still doesn't work install these optional packages under **desktop development with C++.**
 
-When the unreal project is open, go into settings → Plugins and search for **Rokoko Studio Live** and make sure the enable mark is on. If you clicked enable you have to restart the urneal project. 
+** After you install **
 
-**Setting up the character inside Unreal Engine 4.25**
+Launch a project. Go to Edit>Plugins and search for “Rokoko Studio Live'' and in that section make sure the “Enabled” checkbox is checked. Then, restart your project
 
-When the character is imported into Unreal Engine. Right-click on the **character** **skeletal mesh** and select **Create** and then **Anim blueprint.** Name it character_AnimBP and then open it. 
+**Setting up the character inside Unreal Engine 4.27**
 
-Inside the anim blueprint create a "**Rokoko body pose**", "**Component to local**" and a "**Rokoko Face Pose**" node. Connect them in that order and then to the **Output Pose.**
+1. Import your character. A pop-up window will appear. Expand the “Mesh” tab and make sure “Use T0 as Ref Pose” and “Import Morph Targets” checkboxes are checked.
+2. Right click on your Skeletal Mesh and click Create>Anim Blueprint. Rename it to something like “character_AnimBP”
+3. Open the “character_AnimBP” and in the anim graph create a “Rokoko Body Pose” and a “Rokoko Face Pose” node. Connect them as shown below. (The “Component to Local” node will appear automatically)
+*Note: You can skip any step regarding the “Rokoko Face Pose”, if you want to livestream just the body/hands.*
+4. Create a variable, set it as “Name” and rename it something like “Rokoko Actor Name”.
+5. Drag the “Rokoko Actor Name” variable into the graph, select “get Rokoko Actor name” and connect it to “Rokoko Body Pose” and “Rokoko Face Pose” inputs. Then, compile and save.
+6. In the content browser, right-click, create a Blueprint class, expand the “All Classes” tab and create a “RokokoBodyMapData” and “RokokoFaceMapData” blueprint. Name them something like “character_boneMap” and “character_faceMap”.
+7. Open the “character_boneMap” blueprint and write the names of the corresponding joints in the hierarchy. Compile and save the blueprint.(If you use the same joint naming on more characters you can reuse this asset).
+8. Open the “character_faceMap” blueprint and write the names of the blendshape names you'd like to override(first, try not making any changes). (If you use the same blendshape names on more characters you can reuse this asset).  When done, compile and save.
+9. Back in the “character_AnimBP” graph, create a variable, set it at “Rokoko Body Map Data” class reference and name it something like “BodyMapRetargetAsset”. Compile and set its default value to the bone map you just created.
+10. Drag the “BodyMapRetargetAsset” variable to the graph, select “get BodyMapRetarget Asset” and connect it to the “Retarget Asset” input of “Rokoko Body Pose” node.
+11. Create one more variable, set it at “Rokoko Face Map Data” class reference and name it something like “FaceMapRetargetAsset”. Compile and set its default value to the face map you just created.
+12. Drag the “FaceMapRetargetAsset” variable to the graph, select “get FaceMapRetarget Asset” and connect it to the “Retarget Asset” input of “Rokoko Face Pose” node.
+13. Note: Ignore the warnings!!
+14. Right-click on the content browser and create an “Actor” blueprint class. Name it something like “character_BP”. Open it and on-top left, click on Add Component and select skeletal mesh.
+15. To this skeletal mesh, apply your character’s skeleton and the Animation Blueprint you just created. Hit compile and save.
+16. On the event graph of the “character_BP” drag the skeletal mesh to the graph. From its pin, drag and create a “Get Anim Instance” node. From its pin,drag and create a “Cast to character_AnimBP” node. From “Cast to character_AnimBP” blue pin drag and create a “Set Rokoko Actor Name”. Set the name as it is on your Actor Profile in Rokoko Studio. Connect the rest pins, Compile and Save the Blueprint.
+17. Drag the Actor Blueprint “character_BP” into the scene.
+18. Under Place Actors(top-left of Unreal Editor) search for “Rokoko Receiver” and drag it into the scene. Set the Rokoko Port Number as 14045, in the Details Panel.
+19. Go to Window>Live Link and then Source>Rokoko Studio Source>Studio.
 
-Now click on the **plus** next to variables and change the variable type to **Name** and the variable name to **Rokoko Actor Name**. Then drag it out into the animGraph and chose **Get Rokoko Actor Name**. Connect it to Rokoko Body Pose and the Rokoko Face Pose. Then click on the **Rokoko Actor Name** and type in the Actor Name from Studio. Hit apply and compile the blueprint. 
-
-Right-click on the content browser and create a blueprint of type RokokoBodyMapData. Name it something like **character_BoneMap.** Now open it and write the names of the corresponding joints in the hierarchy. (If you use the same joint naming on more characters you can reuse this asset)
-
-When the BoneMap is done, click on the **plus** next to variables and change the variable type to **RokoBodyMapData** and the variable name to something such as **BodyMapRetargetAsset**. Then drag it out into the animGraph and chose **Get BodyMapRetargetAsset**, then connect it to the RetargetAsset pin on the Rokoko Body Pose node. Set the default value of this variable to the body remap asset you just created.
-
-Right-click on the content browser and create a blueprint of type RokokoFaceMapData. Name it something like **character_FaceMap.** Now open it and write the names of the blendshape names you'd like to override. (If you use the same blendshape names on more characters you can reuse this asset)
-
-When the face remapping asset is created, click on the **plus** next to variables and change the variable type to **RokoFaceMapData** and the variable name to something such as **FaceMapRetargetAsset**. Then drag it out into the animGraph and chose **Get FaceMapRetargetAsset**, then connect it to the RetargetAsset pin on the Rokoko Face Pose node. Set the default value of this variable to the face remap asset you just created.
-
-Now add the character skeletal mesh to the scene and navigate to the details panel and pick your animBlueprint under **Animation → Anim Class.** Then under Place Actors search for **Smartsuit controller** and **Smartsuit Reciever** and drag them into the scene. Click on the S**martsuit Receiver** in the **world outliner** and change the Streaming Data Port to **14043.**
-
-To enable Rokoko Studio, go to Window → Studio Live and under **Source** click on R**okoko Studio Source** and choose **Studio**.
 
 **Setting up Rokoko studio for Studio Live** 
-When the scene is open and the suit is paired up with a profile. Go to **Start Live Stream.**
-Then navigate to **Custom** and click on the cogwheel. 
-Now change the port to **14045** and change the Data format to **JSON v3**. Then click on the little slider beside the port number.
+Open Rokoko Studio, open a scene and make sure your Smartsuit is connected and paired with your Profile. Click on Start Livestream, navigate to Unreal Engine and click on the cogwheel. Make sure the port number is 14045 and enable the Livestream.
+
+If you want to show the Rokoko Studio UI inside Unreal Engine In the content browser, click on View Options and enable Show Engine Content. 
+Search for “Smartsuit Content” folder>Widgets>RokokoUIController and drag it into the scene.
 
 **Show the Rokoko Studio UI inside Unreal Engine**
 In the content browser, click on **View Options** and enable **Show Plugins Content.** Then in the content view find **Widgets** under **Smartsuit Content**, and drag it into the scene. This will enable the UI when streaming from Rokoko Studio.
