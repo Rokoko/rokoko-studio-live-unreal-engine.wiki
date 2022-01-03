@@ -1,5 +1,5 @@
 <h1 align="center">Rokoko Studio Live Plugin for Unreal Engine</h1>
-<h2 align="center">4.27 readme, please find README.MD <br/> for the version you are interested, in the code</h2>
+<h2 align="center">You can find README.MD <br/> for the version you are interested, in the code</h2>
 
 [Rokoko Studio](https://www.rokoko.com/en/products/studio) is a powerful and intuitive software for recording, visualizing and exporting motion capture.
 
@@ -69,7 +69,7 @@ If it still doesn't work install these optional packages under **desktop develop
 
 Launch a project. Go to Edit>Plugins and search for “Rokoko Studio Live'' and in that section make sure the “Enabled” checkbox is checked. Then, restart your project
 
-**Setting up the character inside Unreal Engine 4.27**
+**Setting up the character inside Unreal Engine 4.26-4.27**
 
 1. Import your character. A pop-up window will appear. Expand the “Mesh” tab and make sure “Use T0 as Ref Pose” and “Import Morph Targets” checkboxes are checked.
 2. Right click on your Skeletal Mesh and click Create>Anim Blueprint. Rename it to something like “character_AnimBP”
@@ -80,9 +80,9 @@ Launch a project. Go to Edit>Plugins and search for “Rokoko Studio Live'' and 
 6. In the content browser, right-click, create a Blueprint class, expand the “All Classes” tab and create a “RokokoBodyMapData” and “RokokoFaceMapData” blueprint. Name them something like “character_boneMap” and “character_faceMap”.
 7. Open the “character_boneMap” blueprint and write the names of the corresponding joints in the hierarchy. Compile and save the blueprint.(If you use the same joint naming on more characters you can reuse this asset).
 8. Open the “character_faceMap” blueprint and write the names of the blendshape names you'd like to override(first, try not making any changes). (If you use the same blendshape names on more characters you can reuse this asset).  When done, compile and save.
-9. Back in the “character_AnimBP” graph, create a variable, set it at “Rokoko Body Map Data” class reference and name it something like “BodyMapRetargetAsset”. Compile and set its default value to the bone map you just created.
+9. Back in the “character_AnimBP” graph, create a variable, set it at “Rokoko Body Map Data” **as class reference** and name it something like “BodyMapRetargetAsset”. Compile and set its default value to the bone map you just created.
 10. Drag the “BodyMapRetargetAsset” variable to the graph, select “get BodyMapRetarget Asset” and connect it to the “Retarget Asset” input of “Rokoko Body Pose” node.
-11. Create one more variable, set it at “Rokoko Face Map Data” class reference and name it something like “FaceMapRetargetAsset”. Compile and set its default value to the face map you just created.
+11. Create one more variable, set it at “Rokoko Face Map Data” **as class reference** and name it something like “FaceMapRetargetAsset”. Compile and set its default value to the face map you just created.
 12. Drag the “FaceMapRetargetAsset” variable to the graph, select “get FaceMapRetarget Asset” and connect it to the “Retarget Asset” input of “Rokoko Face Pose” node.
 13. Note: Ignore the warnings!!
 14. Right-click on the content browser and create an “Actor” blueprint class. Name it something like “character_BP”. Open it and on-top left, click on Add Component and select skeletal mesh.
