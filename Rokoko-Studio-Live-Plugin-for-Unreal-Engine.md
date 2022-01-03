@@ -1,5 +1,5 @@
 <h1 align="center">Rokoko Studio Live Plugin for Unreal Engine</h1>
-<p align="center">You can find README.MD <br/> for the version you are interested, in the code</p>
+<p align="center">You can find README.MD for the version you are interested, in the code</p>
 
 [Rokoko Studio](https://www.rokoko.com/en/products/studio) is a powerful and intuitive software for recording, visualizing and exporting motion capture.
 
@@ -144,16 +144,20 @@ Hit compile and save.
 ![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/25-CharacterSetup_18B.png?raw=true) 
 
 
-**Setting up Rokoko studio for Studio Live** 
-Open Rokoko Studio, open a scene and make sure your Smartsuit is connected and paired with your Profile. Click on Start Livestream, navigate to Unreal Engine and click on the cogwheel. Make sure the port number is 14045 and enable the Livestream.
+## Setting up Rokoko studio for Studio Live
+1. Open Rokoko Studio, open a scene and make sure your Smartsuit is connected and paired with your Profile. Click on Start Livestream, navigate to Unreal Engine and click on the cogwheel. Make sure the port number is 14045 and enable the Livestream.
 
-If you want to show the Rokoko Studio UI inside Unreal Engine In the content browser, click on View Options and enable Show Engine Content. 
-Search for “Smartsuit Content” folder>Widgets>RokokoUIController and drag it into the scene.
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/26-Live_1A.png?raw=true) 
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/27-Live_1B.png?raw=true) 
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/28-Live_1C.png?raw=true) 
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/29-Live_1D.png?raw=true) 
 
-**Show the Rokoko Studio UI inside Unreal Engine**
-In the content browser, click on **View Options** and enable **Show Plugins Content.** Then in the content view find **Widgets** under **Smartsuit Content**, and drag it into the scene. This will enable the UI when streaming from Rokoko Studio.
+2. In Unreal, go to Window>Live Link and then Source>Rokoko Studio Source>Studio.
 
-Inside Unreal Engine click **Play** and the suit and gloves should be setup with Studio Live, from Rokoko Studio.
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/30-Live_2A.png?raw=true) 
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/31-Live_2B.png?raw=true) 
+
+Hit play and start Livestream!
 
 ## Issues
 
