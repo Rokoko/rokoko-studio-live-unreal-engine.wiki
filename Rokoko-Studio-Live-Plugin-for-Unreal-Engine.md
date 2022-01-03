@@ -41,33 +41,25 @@ To learn more about how to use Virtual Production in Rokoko Studio, read our gui
 
 Before importing your model into Unreal Engine. Make sure that the character's hands and fingers are modeled as close to the Newton model as possible, to get the best possible retargeting of finger animation. The fingers should be straight and the thumb pointing 45 degrees away from the other fingers.
 
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/01-Before_1.png?raw=true) 
+
 Studio Live supports up to a 4 finger joint setup: Metacarpal, Proximal, Medial and Distal finger joint.
 
-** Before you install the plugin **
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/02-Before_2.png?raw=true) 
 
-Uninstall ANY previous Rokoko plugin that you may have installed manually. (It should be in C:\Program Files\Epic Games\UE_4.27\Engine\Plugins as “Smartsuit” folder, delete the file)
+### Installing the plugin
 
-**Getting the plugin to work manualy**
+1. Uninstall ANY previous Rokoko plugin that you may have installed manually. (It should be in C:\Program Files\Epic Games\UE_4.27\Engine\Plugins as “Smartsuit” folder, delete the file)
 
-_Note: You can skip this step by getting the plugin from the Unreal Engine marketplace:_
+2. Install to your current engine version(4.26-4.27) the Rokoko Plugin from [Marketplace](https://unrealengine.com/marketplace/en-US/product/smartsuit-plugin)
 
-https://unrealengine.com/marketplace/en-US/product/smartsuit-plugin
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/03-Setup_2.png?raw=true) 
 
-For the plugin to work at its current state you need this development build of Rokoko Studio: [https://developer.cloud.unity3d.com/share/share.html?shareId=-koPxa5S4I](https://developer.cloud.unity3d.com/share/share.html?shareId=-koPxa5S4I)
+3. Launch a project. Go to Edit>Plugins and search for “Rokoko Studio Live'' and in that section make sure the “Enabled” checkbox is checked. Then, restart your project.
 
-Then you need to download the Studio Live plugin and install it manually by moving it into your Unreal project's **plugins folder:** [https://github.com/Rokoko/rokoko-studio-live-unreal-engine/tree/4.25_jsonv3/Plugins](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/tree/4.25_jsonv3/Plugins)
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/04-Setup_3.png?raw=true) 
 
-_Note: If your unreal project doesn't have a plugins folder, then create a folder called "Plugins"._
 
-Now when you open your project a pop-up error will appear. Click yes to it and wait for it to build. If the building fails, you need to go into **Visual Studio Installer.**
-
-Open up Visual Studio Installer and click on Individual Components. Then search for Unreal Engine Installer and install that. Now open the Demo project again and say yes to the pop-up and it should built.
-
-If it still doesn't work install these optional packages under **desktop development with C++.**
-
-** After you install **
-
-Launch a project. Go to Edit>Plugins and search for “Rokoko Studio Live'' and in that section make sure the “Enabled” checkbox is checked. Then, restart your project
 
 **Setting up the character inside Unreal Engine 4.26-4.27**
 
