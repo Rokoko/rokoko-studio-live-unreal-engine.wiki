@@ -128,7 +128,7 @@ Note: Ignore the warnings!!
 
 15. To this skeletal mesh, apply your character’s skeleton and the Animation Blueprint you just created. 
 
-![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/22-CharacterSetup_15.png?raw=true) 
+![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/22-CharacterSetup_15a.png?raw=true) 
 
 Hit compile and save.
 16. On the event graph of the “character_BP” drag the skeletal mesh to the graph. From its pin, drag and create a “Get Anim Instance” node. From its pin,drag and create a “Cast to character_AnimBP” node. From “Cast to character_AnimBP” blue pin drag and create a “Set Rokoko Actor Name”. Set the name as it is on your Actor Profile in Rokoko Studio. Connect the rest pins, Compile and Save the Blueprint.
