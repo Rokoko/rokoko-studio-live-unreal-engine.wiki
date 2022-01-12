@@ -67,9 +67,7 @@ Studio Live supports up to a 4 finger joint setup: Metacarpal, Proximal, Medial 
 
 ![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/05-CharacterSetup_1.png?raw=true) 
 
-(In this documentation, we exported a free mocap as .fbx from Sample Project in Rokoko Studio and imported it without the Animation)
-
-![](https://github.com/Rokoko/rokoko-studio-live-unreal-engine/blob/master/Wiki/06-CharacterSetup_2.png?raw=true) 
+(In this documentation, we imported our Mime character. [Download it here.](https://drive.google.com/drive/folders/1YXfp-iwRbffzJZmfRAyIAlNbaYkCbvSz?usp=sharing) )
 
 2. Right click on your Skeletal Mesh and click Create>Anim Blueprint. Rename it to something like “character_AnimBP”
 3. Open the “character_AnimBP” and in the anim graph create a “Rokoko Body Pose” and a “Rokoko Face Pose” node. Connect them as shown below. (The “Component to Local” node will appear automatically)
