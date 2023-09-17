@@ -10,17 +10,18 @@ Plugin version
 ---
 
 ## Requirements
-- Unreal Engine 4.23-5.0EA (please see notes below)
-- Rokoko Studio 1.19.0
+- Unreal Engine 4.23-5.x (please see notes below)
+- Rokoko Studio or Rokoko Studio Legacy (starting from 1.19.0)
 
 ## Note about plugin versions
 - 4.23-4.25 are Windows-tested only. (4.23 and 4.24 won't be supported after 1.11.1)
 - 4.26-4.27 are both Windows and Mac-tested.
-- 5.0EA is also only Windows-tested.
+- 5.x is also only Windows-tested.
 
 ## Features
 - Live stream data:
   * Up to five actors that can all include both body, face (52 blendshapes) and finger data at the same time.
+  * Character data
   * Camera data
   * Props data
 - Control Rokoko Studio from within Unreal Engine
